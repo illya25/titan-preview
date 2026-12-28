@@ -52,6 +52,7 @@ try:
         assert js("return document.querySelector('.walletBar').innerText.includes('PnL')")
         click(".walletBar")
         assert js("return document.querySelectorAll('.walletItem69 summary .open93').length===2")
+        assert js("return !!document.querySelector('.walletTotal69:last-child') && !document.querySelector('.walletSheet section > button,.walletSheet section > label,.walletSheet section > p')")
         click(".walletSheet [aria-label=Hide]")
         assert js("return document.querySelector('.walletTotal69 .open93').innerText.includes('••••')")
         click(".walletSheet [aria-label=Hide]")
