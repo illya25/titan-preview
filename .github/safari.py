@@ -40,6 +40,7 @@ try:
         click(".workCard .costs85 summary")
         click(".workCard .choice642 button:last-child")
         until("document.querySelector('dialog.gridEditor[open]')")
+        assert js("return getComputedStyle(document.documentElement).overflowY === 'hidden'")
         click("dialog.gridEditor[open] .close69")
         click(".workCard .tileTools button:first-of-type")
         until("document.querySelector('.confirm85[open]')")
