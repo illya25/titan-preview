@@ -1,0 +1,22 @@
+name: Safari demo smoke
+on:
+  push:
+    branches: [qa/safari-smoke]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test static demo in Safari
+        run: |
+          set -eu
+          sudo safaridriver --enable
+          safaridriver -p 4444 &
+          python3 -m http.server 8091 --bind 127.0.0.1 &
+          sleep 3
+          python3 .github/safari.py
